@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "functions": {
+    "*.php": {
+      "runtime": "vercel-php@0.7.3"
+    },
+    "admin/*.php": {
+      "runtime": "vercel-php@0.7.3"
+    },
+    "api/*.php": {
+      "runtime": "vercel-php@0.7.3"
+    }
+  },
+  "rewrites": [
+    { "source": "/(config|includes|database|lang)/(.*)", "destination": "/404" },
+    { "source": "/(.*)\\.(sql|md|log|env|example)", "destination": "/404" },
+    { "source": "/admin", "destination": "/admin/index.php" },
+    { "source": "/admin/", "destination": "/admin/index.php" },
+    { "source": "/", "destination": "/index.php" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Sensitive database dumps, env files, and logs
+tepteng_db.sql
+database/
+*.sql
+*.log
+.env
+.env.*
+!.env.example

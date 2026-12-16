@@ -1,0 +1,10 @@
+# Exclude sensitive database dumps, logs, and local files from Vercel deployment
+tepteng_db.sql
+database/
+*.sql
+*.log
+*.md
+.env
+.env.*
+!.env.example
+.git/

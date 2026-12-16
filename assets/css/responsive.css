@@ -1,0 +1,277 @@
+/* ============================================
+   TEPTENG IT Solutions — Responsive Styles
+   ============================================ */
+
+/* Extra large screens */
+@media (min-width: 1400px) {
+  .hero-title {
+    font-size: 4rem;
+  }
+}
+
+/* Large screens down */
+@media (max-width: 1199.98px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  
+  .hero-stats {
+    gap: 2rem;
+  }
+  
+  .section-title h2 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Medium screens (tablets) */
+@media (max-width: 991.98px) {
+  :root {
+    --navbar-height: 64px;
+  }
+  
+  .hero-section {
+    min-height: auto;
+    padding: 120px 0 80px;
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+  }
+  
+  .hero-visual {
+    margin-top: 2rem;
+  }
+  
+  .hero-stats {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .hero-stat .stat-number {
+    font-size: 1.75rem;
+  }
+  
+  .section-padding {
+    padding: 70px 0;
+  }
+  
+  .section-title h2 {
+    font-size: 2rem;
+  }
+  
+  .stat-item .stat-number {
+    font-size: 2.5rem;
+  }
+  
+  .cta-section h2 {
+    font-size: 2rem;
+  }
+  
+  /* Timeline */
+  .timeline::before {
+    left: 20px;
+  }
+  
+  .timeline-dot {
+    left: 20px;
+  }
+  
+  .timeline-content {
+    width: calc(100% - 50px);
+    margin-left: 50px !important;
+  }
+  
+  /* Shop sidebar */
+  .shop-filters {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Telemetry chips on tablets */
+  .telemetry-chip {
+    display: none;
+  }
+  
+  .noc-dashboard-card {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Small screens (phones) */
+@media (max-width: 767.98px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+  }
+  
+  .hero-buttons .btn-primary-tepteng,
+  .hero-buttons .btn-outline-tepteng {
+    text-align: center;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .hero-stat:not(:last-child)::after {
+    display: none;
+  }
+  
+  .unit-ports, .unit-cams, .unit-waves {
+    display: none;
+  }
+  
+  .unit-left {
+    min-width: 100px;
+  }
+  
+  .model-name {
+    font-size: 0.72rem;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .section-padding {
+    padding: 55px 0;
+  }
+  
+  .section-title h2 {
+    font-size: 1.85rem;
+  }
+  
+  .section-title .subtitle {
+    font-size: 0.78rem;
+  }
+  
+  .section-title .subtitle::before,
+  .section-title .subtitle::after {
+    width: 10px;
+  }
+  
+  .stat-item .stat-number {
+    font-size: 2.2rem;
+  }
+  
+  .page-header {
+    padding: 90px 0 40px;
+  }
+  
+  .page-header h1 {
+    font-size: 1.85rem;
+  }
+  
+  .footer-main {
+    padding-top: 55px;
+  }
+  
+  .footer-main .col-lg-3 {
+    margin-bottom: 2rem;
+  }
+  
+  .contact-form {
+    padding: 1.5rem;
+  }
+  
+  /* Product detail */
+  .product-info .product-title {
+    font-size: 1.4rem;
+  }
+  
+  .product-info .price-box .current-price {
+    font-size: 1.5rem;
+  }
+  
+  /* Back to top */
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+  
+  .hero-badge {
+    font-size: 0.75rem;
+    padding: 6px 14px;
+  }
+  
+  .service-card {
+    padding: 1.5rem;
+  }
+  
+  .product-card .product-image img {
+    height: 160px;
+  }
+  
+  .blog-card .blog-image {
+    height: 160px;
+  }
+  
+  .portfolio-card img {
+    height: 200px;
+  }
+  
+  .portfolio-stage-3d {
+    height: 220px;
+  }
+  
+  .modal-lightbox-stage {
+    min-height: 280px;
+    max-height: 55vh;
+    padding: 1rem;
+  }
+  
+  .modal-full-img {
+    max-height: 50vh;
+  }
+  
+  .portfolio-modal-body {
+    padding: 1.25rem;
+  }
+  
+  .portfolio-modal-title {
+    font-size: 1.2rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar-tepteng,
+  .back-to-top,
+  .footer-main {
+    display: none !important;
+  }
+  
+  .hero-section {
+    min-height: auto;
+    padding: 20px 0;
+    background: none !important;
+    color: black !important;
+  }
+  
+  .hero-title,
+  .hero-description {
+    color: black !important;
+    -webkit-text-fill-color: black !important;
+  }
+}
