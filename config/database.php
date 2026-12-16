@@ -30,6 +30,8 @@ function getDB(): PDO {
         ];
         if (DB_SSL_CA !== '' && defined('PDO::MYSQL_ATTR_SSL_CA')) {
             $options[PDO::MYSQL_ATTR_SSL_CA] = DB_SSL_CA;
+        } elseif (!in_array(DB_HOST, ['localhost', '127.0.0.1'], true) && file_exists(__DIR__ . '/isrgrootx1.pem') && defined('PDO::MYSQL_ATTR_SSL_CA')) {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = __DIR__ . '/isrgrootx1.pem';
         }
         
         try {
