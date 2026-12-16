@@ -53,7 +53,7 @@ $adminPageTitle = $adminPageTitle ?? 'Dashboard';
             <?php
               $logo = getSetting('site_logo','');
               if ($logo): ?>
-              <img src="<?= UPLOADS_URL ?>/<?= e($logo) ?>" alt="<?= e($user['name'] ?? 'Admin') ?>" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+              <img src="<?= e(uploadedFileUrl($logo)) ?>" alt="<?= e($user['name'] ?? 'Admin') ?>" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
             <?php else: ?>
               <?= strtoupper(substr($user['name'] ?? 'A', 0, 1)) ?>
             <?php endif; ?>

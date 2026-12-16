@@ -37,7 +37,7 @@ try {
 
 // Parse all photos (primary cover photo + multiple gallery photos)
 $allPhotos = [];
-if (!empty($product['image']) && file_exists(UPLOADS_PATH . $product['image'])) {
+if (!empty($product['image']) && uploadedFileExists($product['image'])) {
     $allPhotos[] = $product['image'];
 }
 
@@ -52,13 +52,13 @@ if (!empty($product['gallery'])) {
 }
 
 foreach ($galleryImages as $gImg) {
-    if (!empty($gImg) && file_exists(UPLOADS_PATH . $gImg) && !in_array($gImg, $allPhotos)) {
+    if (!empty($gImg) && uploadedFileExists($gImg) && !in_array($gImg, $allPhotos)) {
         $allPhotos[] = $gImg;
     }
 }
 
 // If no uploaded photos, fallback empty array
-$primaryPhotoUrl = !empty($allPhotos) ? UPLOADS_URL . '/' . e($allPhotos[0]) : '';
+$primaryPhotoUrl = !empty($allPhotos) ? uploadedFileUrl($allPhotos[0]) : '';
 
 // Pricing
 $activePrice = $product['sale_price'] ?: $product['price'];
@@ -100,7 +100,7 @@ $currentPage = 'shop';
 $pageTitle = $product['name'];
 $pageDescription = $product['short_description'] ?? truncate($product['description'] ?? '', 160);
 if (!empty($allPhotos)) {
-    $pageImage = SITE_URL . '/assets/uploads/' . $allPhotos[0];
+    $pageImage = str_starts_with($allPhotos[0], 'http') ? $allPhotos[0] : SITE_URL . '/assets/uploads/' . $allPhotos[0];
 }
 
 require_once __DIR__ . '/includes/header.php';
@@ -174,7 +174,7 @@ require_once __DIR__ . '/includes/header.php';
             
             <div class="product-thumb-strip" id="productThumbStrip">
               <?php foreach ($allPhotos as $idx => $photo): 
-                $thumbUrl = UPLOADS_URL . '/' . e($photo);
+                $thumbUrl = uploadedFileUrl($photo);
               ?>
               <div class="product-thumb-item <?= $idx === 0 ? 'active' : '' ?>" 
                    data-img="<?= $thumbUrl ?>" 
@@ -509,13 +509,13 @@ require_once __DIR__ . '/includes/header.php';
       <div class="row g-4">
         <?php foreach ($relatedProducts as $rp): 
           $rpPrice = $rp['sale_price'] ?: $rp['price'];
-          $rpHasImage = (!empty($rp['image']) && file_exists(UPLOADS_PATH . $rp['image']));
+          $rpHasImage = uploadedFileExists($rp['image'] ?? '');
         ?>
         <div class="col-lg-3 col-md-6">
           <div class="product-card fade-in" style="height:100%;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid rgba(226,232,240,0.9);box-shadow:0 4px 15px rgba(0,0,0,0.03);">
             <div class="product-image" style="height:200px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;padding:1.5rem;position:relative;">
               <?php if ($rpHasImage): ?>
-                <img src="<?= UPLOADS_URL ?>/<?= e($rp['image']) ?>" alt="<?= e($rp['name']) ?>" style="max-height:100%;max-width:100%;object-fit:contain;">
+                <img src="<?= e(uploadedFileUrl($rp['image'])) ?>" alt="<?= e($rp['name']) ?>" style="max-height:100%;max-width:100%;object-fit:contain;">
               <?php else: ?>
                 <i class="bi bi-box-seam" style="font-size:3.5rem;color:var(--primary);opacity:0.35;"></i>
               <?php endif; ?>
@@ -586,7 +586,7 @@ require_once __DIR__ . '/includes/header.php';
       <div class="p-3 text-center" style="background:#0F172A;border-top:1px solid rgba(255,255,255,0.08);">
         <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
           <?php foreach ($allPhotos as $mIdx => $mPhoto): 
-            $mUrl = UPLOADS_URL . '/' . e($mPhoto);
+            $mUrl = uploadedFileUrl($mPhoto);
           ?>
           <div class="modal-thumb-switch <?= $mIdx === 0 ? 'active-modal-thumb' : '' ?>" 
                data-img="<?= $mUrl ?>" 

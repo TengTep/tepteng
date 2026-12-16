@@ -204,10 +204,10 @@ require_once __DIR__ . '/includes/header.php';
         <div class="row g-3" id="galleryGrid">
           <?php if (!empty($currentGallery)): ?>
             <?php foreach ($currentGallery as $gIndex => $gImg): ?>
-              <?php if ($gImg && file_exists(UPLOADS_PATH . $gImg)): ?>
+              <?php if (uploadedFileExists($gImg)): ?>
               <div class="col-4 col-sm-3 position-relative gallery-item-wrap" id="gallery_item_<?= $gIndex ?>">
                 <div style="position:relative;border-radius:10px;overflow:hidden;border:1.5px solid #CBD5E1;background:#F1F5F9;aspect-ratio:1;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-                  <img src="<?= UPLOADS_URL ?>/<?= e($gImg) ?>" style="width:100%;height:100%;object-fit:cover;" alt="Gallery photo">
+                  <img src="<?= e(uploadedFileUrl($gImg)) ?>" style="width:100%;height:100%;object-fit:cover;" alt="Gallery photo">
                   <input type="hidden" name="existing_gallery[]" value="<?= e($gImg) ?>">
                   <button type="button" class="btn btn-danger btn-sm rounded-circle position-absolute top-0 end-0 m-1 p-0 d-flex align-items-center justify-content-center" style="width:24px;height:24px;font-size:12px;box-shadow:0 2px 5px rgba(0,0,0,0.3);" onclick="this.closest('.gallery-item-wrap').remove(); updateGalleryCount();" title="Remove Photo">
                     <i class="bi bi-trash-fill"></i>
@@ -259,7 +259,7 @@ require_once __DIR__ . '/includes/header.php';
           </label>
           <input type="file" id="imageInput" name="image" accept="image/*" class="image-upload-input d-none">
           <?php if ($product['image'] ?? false): ?>
-            <img src="<?= UPLOADS_URL ?>/<?= e($product['image']) ?>" class="image-preview" alt="Current image">
+            <img src="<?= e(uploadedFileUrl($product['image'])) ?>" class="image-preview" alt="Current image">
           <?php else: ?>
             <img src="" class="image-preview" style="display:none;" alt="Preview">
           <?php endif; ?>

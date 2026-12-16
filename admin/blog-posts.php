@@ -83,7 +83,7 @@ require_once __DIR__ . '/includes/header.php';
               <div class="d-flex align-items-center gap-3">
                 <div class="admin-thumb-3d" style="width: 44px; height: 44px;">
                   <?php if (!empty($p['featured_image'])): ?>
-                    <img src="<?= UPLOADS_URL ?>/<?= e($p['featured_image']) ?>" alt="<?= e($p['title']) ?>">
+                    <img src="<?= e(uploadedFileUrl($p['featured_image'])) ?>" alt="<?= e($p['title']) ?>">
                   <?php else: ?>
                     <i class="bi bi-journal-text text-muted" style="font-size:1.15rem;"></i>
                   <?php endif; ?>

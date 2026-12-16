@@ -57,7 +57,7 @@ try {
       <?php foreach ($banners as $index => $banner): ?>
         <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
           <div style="position: relative; width: 100%; height: 650px; background-color: #0b1120;">
-            <img src="<?= UPLOADS_URL ?>/<?= e($banner['image']) ?>" class="d-block w-100 h-100"
+            <img src="<?= e(uploadedFileUrl($banner['image'])) ?>" class="d-block w-100 h-100"
               alt="<?= e($banner['title']) ?>" style="object-fit: cover; opacity: 0.5;">
           </div>
           <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100"
@@ -467,8 +467,8 @@ try {
                 <?php if ($product['sale_price']): ?>
                   <span class="product-badge"><?= __('shop.sale') ?></span>
                 <?php endif; ?>
-                <?php if (!empty($product['image']) && file_exists(UPLOADS_PATH . $product['image'])): ?>
-                  <img src="<?= UPLOADS_URL ?>/<?= e($product['image']) ?>" alt="<?= e($product['name']) ?>"
+                <?php if (uploadedFileExists($product['image'] ?? '')): ?>
+                  <img src="<?= e(uploadedFileUrl($product['image'])) ?>" alt="<?= e($product['name']) ?>"
                     style="width:100%; height:200px; object-fit:contain; padding:1rem;">
                 <?php else: ?>
                   <!-- Product placeholder with SVG -->

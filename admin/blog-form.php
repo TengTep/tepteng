@@ -104,7 +104,7 @@ require_once __DIR__ . '/includes/header.php';
           </label>
           <input type="file" id="blogImageInput" name="image" accept="image/*" class="image-upload-input d-none">
           <?php if ($post['image'] ?? false): ?>
-            <img src="<?= UPLOADS_URL ?>/<?= e($post['image']) ?>" class="image-preview">
+            <img src="<?= e(uploadedFileUrl($post['image'])) ?>" class="image-preview">
           <?php else: ?>
             <img src="" class="image-preview" style="display:none;">
           <?php endif; ?>

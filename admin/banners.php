@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
         $id = (int)$_POST['delete_id'];
         try {
             $banner = dbQueryOne("SELECT image FROM banners WHERE id = ?", [$id]);
-            if ($banner && $banner['image'] && file_exists(UPLOADS_PATH . $banner['image'])) {
+            if ($banner && $banner['image'] && !str_starts_with($banner['image'], 'http') && file_exists(UPLOADS_PATH . $banner['image'])) {
                 unlink(UPLOADS_PATH . $banner['image']);
             }
             dbExecute("DELETE FROM banners WHERE id = ?", [$id]);
@@ -85,7 +85,7 @@ require_once __DIR__ . '/includes/header.php';
             <td style="width: 140px;">
               <div class="admin-thumb-3d thumb-lg" style="width: 110px; height: 58px; border-radius: 10px;">
                 <?php if ($b['image']): ?>
-                  <img src="<?= UPLOADS_URL ?>/<?= e($b['image']) ?>" alt="Banner">
+                  <img src="<?= e(uploadedFileUrl($b['image'])) ?>" alt="Banner">
                 <?php else: ?>
                   <i class="bi bi-image text-muted" style="font-size:1.5rem;"></i>
                 <?php endif; ?>

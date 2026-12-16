@@ -214,8 +214,8 @@ try {
                   <span class="product-badge" style="background:#64748B;"><?= __('shop.out_of_stock') ?></span>
                 <?php endif; ?>
                 <a href="<?= BASE_URL ?>/product.php?id=<?= $product['id'] ?>" class="d-flex align-items-center justify-content-center w-100 h-100">
-                  <?php if ($product['image'] && file_exists(UPLOADS_PATH . $product['image'])): ?>
-                    <img src="<?= UPLOADS_URL ?>/<?= e($product['image']) ?>" alt="<?= e($product['name']) ?>" style="width:100%; height:200px; object-fit:contain; padding:0.75rem;">
+                  <?php if (uploadedFileExists($product['image'] ?? '')): ?>
+                    <img src="<?= e(uploadedFileUrl($product['image'])) ?>" alt="<?= e($product['name']) ?>" style="width:100%; height:200px; object-fit:contain; padding:0.75rem;">
                   <?php else: ?>
                     <div style="width:100%;height:180px;display:flex;align-items:center;justify-content:center;">
                       <i class="bi bi-router" style="font-size:3.5rem;color:var(--primary);opacity:0.35;"></i>

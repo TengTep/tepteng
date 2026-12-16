@@ -122,7 +122,7 @@ require_once __DIR__ . '/includes/header.php';
         <div class="col-md-3">
           <div class="logo-display-card text-center">
             <?php if ($currentLogo): ?>
-              <img src="<?= UPLOADS_URL ?>/<?= e($currentLogo) ?>" alt="Current Logo" 
+              <img src="<?= e(uploadedFileUrl($currentLogo)) ?>" alt="Current Logo" 
                    style="max-height:85px; max-width:210px; object-fit:contain; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.06));">
               <div class="badge bg-success mt-3" style="font-size:0.72rem;"><i class="bi bi-check-circle"></i> Active Logo</div>
             <?php else: ?>
@@ -171,8 +171,8 @@ require_once __DIR__ . '/includes/header.php';
   <!-- About Page: Founder 3D Photo & Bio Card -->
   <?php
     $founderPhoto = $allSettings['founder_photo'] ?? '';
-    $founderPhotoUrl = ($founderPhoto && file_exists(UPLOADS_PATH . $founderPhoto))
-        ? UPLOADS_URL . '/' . $founderPhoto
+    $founderPhotoUrl = uploadedFileExists($founderPhoto)
+        ? uploadedFileUrl($founderPhoto)
         : BASE_URL . '/assets/images/founder-rack.jpg';
     $founderStyle = $allSettings['founder_style'] ?? 'clean';
   ?>

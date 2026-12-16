@@ -233,13 +233,13 @@ $curatedShowcase = [
         $clientName = !empty($item['client_name']) ? $item['client_name'] : 'TEPTENG Client';
         
         $imgPath = '';
-        if (!empty($item['after_image']) && file_exists(UPLOADS_PATH . $item['after_image'])) {
+        if (uploadedFileExists($item['after_image'] ?? '')) {
             $imgPath = $item['after_image'];
-        } elseif (!empty($item['before_image']) && file_exists(UPLOADS_PATH . $item['before_image'])) {
+        } elseif (uploadedFileExists($item['before_image'] ?? '')) {
             $imgPath = $item['before_image'];
         }
         $hasImage = !empty($imgPath);
-        $imgUrl = $hasImage ? UPLOADS_URL . '/' . e($imgPath) : '';
+        $imgUrl = $hasImage ? uploadedFileUrl($imgPath) : '';
         $isCert = ($catGroup === 'certifications');
         $iconClass = getCategoryIcon($item['category'] ?? '', $item['title']);
         $specsText = getPortfolioSpecs($item['title'], $item['category'] ?? '');

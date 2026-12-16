@@ -155,7 +155,29 @@ function redirect(string $url): void {
 }
 
 /**
- * Upload file and return filename
+ * Check if an uploaded file exists (supports both local uploads and cloud URLs)
+ */
+function uploadedFileExists(?string $path): bool {
+    if (empty($path)) return false;
+    if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+        return true;
+    }
+    return file_exists(UPLOADS_PATH . $path);
+}
+
+/**
+ * Get the public URL for an uploaded file (supports both local uploads and cloud URLs)
+ */
+function uploadedFileUrl(?string $path): string {
+    if (empty($path)) return '';
+    if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+        return $path;
+    }
+    return UPLOADS_URL . '/' . ltrim($path, '/');
+}
+
+/**
+ * Upload file and return filename or cloud URL
  */
 function uploadFile(array $file, string $subdir = ''): ?string {
     if ($file['error'] !== UPLOAD_ERR_OK) return null;
@@ -178,6 +200,40 @@ function uploadFile(array $file, string $subdir = ''): ?string {
     ];
     $ext = $mimeToExt[$realMime];
     $filename = uniqid('img_') . '.' . $ext;
+    $relPath = ($subdir ? trim($subdir, '/') . '/' : '') . $filename;
+
+    // If running with Vercel Blob token, upload directly to Vercel Blob Storage
+    $blobToken = getenv('BLOB_READ_WRITE_TOKEN');
+    if ($blobToken) {
+        $data = file_get_contents($file['tmp_name']);
+        if ($data === false) return null;
+
+        $ch = curl_init('https://blob.vercel-storage.com/' . $relPath);
+        curl_setopt_array($ch, [
+            CURLOPT_CUSTOMREQUEST  => 'PUT',
+            CURLOPT_POSTFIELDS     => $data,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 30,
+            CURLOPT_HTTPHEADER     => [
+                'Authorization: Bearer ' . $blobToken,
+                'x-api-version: 7',
+                'x-content-type: ' . $realMime,
+                'Content-Type: ' . $realMime,
+            ],
+        ]);
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($httpCode >= 200 && $httpCode < 300 && $response) {
+            $json = json_decode($response, true);
+            if (!empty($json['url'])) {
+                return $json['url'];
+            }
+        }
+        error_log("Vercel Blob upload failed (HTTP $httpCode): " . ($response ?: 'no response'));
+        return null;
+    }
     
     $uploadDir = UPLOADS_PATH . ($subdir ? $subdir . DIRECTORY_SEPARATOR : '');
     if (!is_dir($uploadDir)) {
@@ -186,7 +242,7 @@ function uploadFile(array $file, string $subdir = ''): ?string {
     
     $destination = $uploadDir . $filename;
     if (move_uploaded_file($file['tmp_name'], $destination)) {
-        return ($subdir ? $subdir . '/' : '') . $filename;
+        return $relPath;
     }
     
     return null;

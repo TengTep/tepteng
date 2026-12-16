@@ -16,8 +16,8 @@ $ogType = $ogType ?? 'website';
 $pageUrl = $pageUrl ?? ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? 'localhost') . ($_SERVER['REQUEST_URI'] ?? '/'));
 if (empty($pageImage)) {
     $logoSetting = getSetting('site_logo', '');
-    $pageImage = ($logoSetting && file_exists(UPLOADS_PATH . $logoSetting))
-        ? SITE_URL . '/assets/uploads/' . $logoSetting
+    $pageImage = uploadedFileExists($logoSetting)
+        ? (str_starts_with($logoSetting, 'http') ? $logoSetting : SITE_URL . '/assets/uploads/' . $logoSetting)
         : SITE_URL . '/assets/images/favicon-180.png';
 }
 ?>
@@ -83,7 +83,7 @@ if (empty($pageImage)) {
       ?>
       <a class="navbar-brand navbar-brand-tepteng" href="<?= BASE_URL ?>/">
         <?php if ($navLogo): ?>
-          <img src="<?= UPLOADS_URL ?>/<?= e($navLogo) ?>" alt="<?= e($navName) ?>" style="height:36px;width:auto;object-fit:contain;">
+          <img src="<?= e(uploadedFileUrl($navLogo)) ?>" alt="<?= e($navName) ?>" style="height:36px;width:auto;object-fit:contain;">
         <?php else: ?>
           <div class="brand-icon">
             <i class="bi bi-hdd-network"></i>

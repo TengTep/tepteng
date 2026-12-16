@@ -79,7 +79,7 @@ require_once __DIR__ . '/includes/header.php';
             <label class="form-label fw-bold">Banner Image *</label>
             <?php if ($banner && $banner['image']): ?>
               <div class="mb-2">
-                <img src="<?= UPLOADS_URL ?>/<?= e($banner['image']) ?>" alt="Banner" class="img-thumbnail" style="max-height: 150px;">
+                <img src="<?= e(uploadedFileUrl($banner['image'])) ?>" alt="Banner" class="img-thumbnail" style="max-height: 150px;">
               </div>
             <?php endif; ?>
             <input type="file" class="form-control" name="image" accept="image/jpeg,image/png,image/webp" <?= $id ? '' : 'required' ?>>

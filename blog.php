@@ -84,8 +84,8 @@ try {
             <?php endif; ?>
 
             <a href="<?= BASE_URL ?>/blog-post.php?slug=<?= e($post['slug']) ?>" class="d-block w-100 h-100">
-              <?php if ($post['image'] && file_exists(UPLOADS_PATH . $post['image'])): ?>
-                <img src="<?= UPLOADS_URL ?>/<?= e($post['image']) ?>" alt="<?= e($post['title']) ?>">
+              <?php if (uploadedFileExists($post['image'] ?? '')): ?>
+                <img src="<?= e(uploadedFileUrl($post['image'])) ?>" alt="<?= e($post['title']) ?>">
               <?php else: ?>
                 <div style="width:100%;height:100%;background:linear-gradient(135deg, #0F172A, #1E293B);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#64748B;">
                   <i class="bi bi-journal-richtext text-emerald" style="font-size:2.8rem;opacity:0.6;margin-bottom:0.5rem;"></i>

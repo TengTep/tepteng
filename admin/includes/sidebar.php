@@ -8,8 +8,8 @@ $user = $user ?? currentUser();
 
 // Resolve Store Logo from Site Settings
 $siteLogo = getSetting('site_logo', '');
-if (!empty($siteLogo) && file_exists(UPLOADS_PATH . $siteLogo)) {
-    $userAvatar = UPLOADS_URL . '/' . e($siteLogo);
+if (uploadedFileExists($siteLogo)) {
+    $userAvatar = e(uploadedFileUrl($siteLogo));
 } else {
     $userAvatar = BASE_URL . '/assets/images/favicon-180.png';
 }

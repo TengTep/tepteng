@@ -67,7 +67,7 @@ require_once __DIR__ . '/includes/header.php';
         <tbody>
           <?php foreach ($entries as $e): 
             $thumbImg = !empty($e['after_image']) ? $e['after_image'] : (!empty($e['before_image']) ? $e['before_image'] : '');
-            $hasThumb = !empty($thumbImg) && file_exists(UPLOADS_PATH . $thumbImg);
+            $hasThumb = uploadedFileExists($thumbImg);
             $cleanDisplayTitle = str_replace(['_', '-'], ' ', $e['title']);
             $catIcon = match(strtolower($e['category'] ?? '')) {
                 'cctv security', 'cctv' => 'bi-camera-video text-danger',
@@ -84,7 +84,7 @@ require_once __DIR__ . '/includes/header.php';
               <div class="d-flex align-items-center gap-3">
                 <div class="admin-thumb-3d" style="width: 48px; height: 48px;">
                   <?php if ($hasThumb): ?>
-                    <img src="<?= UPLOADS_URL ?>/<?= e($thumbImg) ?>" alt="<?= e($e['title']) ?>">
+                    <img src="<?= e(uploadedFileUrl($thumbImg)) ?>" alt="<?= e($e['title']) ?>">
                   <?php else: ?>
                     <i class="bi <?= $catIcon ?>" style="font-size:1.35rem;"></i>
                   <?php endif; ?>

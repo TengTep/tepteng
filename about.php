@@ -273,8 +273,8 @@ require_once __DIR__ . '/includes/header.php';
 
     <?php
       $founderPhoto = getSetting('founder_photo', '');
-      $founderPhotoUrl = ($founderPhoto && file_exists(UPLOADS_PATH . $founderPhoto))
-          ? UPLOADS_URL . '/' . $founderPhoto
+      $founderPhotoUrl = uploadedFileExists($founderPhoto)
+          ? uploadedFileUrl($founderPhoto)
           : BASE_URL . '/assets/images/founder-rack.jpg';
       $founderName  = getSetting('founder_name', 'TEP TENG');
       $founderRole  = getSetting('founder_role', 'Founder & Lead Network Engineer');

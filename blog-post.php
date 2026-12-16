@@ -53,8 +53,8 @@ $pageDescription = (!empty($post['excerpt']) && strlen(trim($post['excerpt'])) >
     ? trim($post['excerpt'])
     : truncate($cleanContent ?: ($post['excerpt'] ?? $post['title']), 160);
 $ogType = 'article';
-if (!empty($post['image']) && file_exists(UPLOADS_PATH . $post['image'])) {
-    $pageImage = SITE_URL . '/assets/uploads/' . $post['image'];
+if (uploadedFileExists($post['image'] ?? '')) {
+    $pageImage = str_starts_with($post['image'], 'http') ? $post['image'] : SITE_URL . '/assets/uploads/' . $post['image'];
 }
 
 require_once __DIR__ . '/includes/header.php';
@@ -94,9 +94,9 @@ require_once __DIR__ . '/includes/header.php';
       <div class="col-lg-8">
         <article class="fade-in" style="background:var(--bg-card);border-radius:var(--radius-lg);overflow:hidden;border:1px solid rgba(226, 232, 240, 0.9);box-shadow:0 12px 35px rgba(0,0,0,0.04);">
           <!-- Featured Image -->
-          <?php if ($post['image'] && file_exists(UPLOADS_PATH . $post['image'])): ?>
+          <?php if (uploadedFileExists($post['image'] ?? '')): ?>
           <div class="blog-cover-wrap">
-            <img src="<?= UPLOADS_URL ?>/<?= e($post['image']) ?>" alt="<?= e($post['title']) ?>" class="blog-cover-img">
+            <img src="<?= e(uploadedFileUrl($post['image'])) ?>" alt="<?= e($post['title']) ?>" class="blog-cover-img">
           </div>
           <?php else: ?>
           <div style="height:220px;background:linear-gradient(135deg, #0F172A, #1E293B);display:flex;align-items:center;justify-content:center;">
@@ -179,8 +179,8 @@ require_once __DIR__ . '/includes/header.php';
             <?php foreach ($recentPosts as $rp): ?>
             <a href="<?= BASE_URL ?>/blog-post.php?slug=<?= e($rp['slug']) ?>" class="d-flex gap-3 mb-3 text-decoration-none group-item" style="transition:0.2s;">
               <div style="width:68px;height:68px;border-radius:10px;background:#0F172A;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(226, 232, 240, 0.8);">
-                <?php if (!empty($rp['image']) && file_exists(UPLOADS_PATH . $rp['image'])): ?>
-                  <img src="<?= UPLOADS_URL ?>/<?= e($rp['image']) ?>" alt="" style="width:100%;height:100%;object-fit:cover;">
+                <?php if (uploadedFileExists($rp['image'] ?? '')): ?>
+                  <img src="<?= e(uploadedFileUrl($rp['image'])) ?>" alt="" style="width:100%;height:100%;object-fit:cover;">
                 <?php else: ?>
                   <i class="bi bi-journal text-emerald" style="opacity:0.5;font-size:1.3rem;"></i>
                 <?php endif; ?>

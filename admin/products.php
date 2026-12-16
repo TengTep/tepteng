@@ -107,7 +107,7 @@ require_once __DIR__ . '/includes/header.php';
               <div class="d-flex align-items-center gap-3">
                 <div class="admin-thumb-3d">
                   <?php if (!empty($p['image'])): ?>
-                    <img src="<?= UPLOADS_URL ?>/<?= e($p['image']) ?>" alt="<?= e($p['name']) ?>">
+                    <img src="<?= e(uploadedFileUrl($p['image'])) ?>" alt="<?= e($p['name']) ?>">
                   <?php else: ?>
                     <i class="bi bi-box-seam text-muted" style="font-size:1.15rem;"></i>
                   <?php endif; ?>
