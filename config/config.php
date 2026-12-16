@@ -49,21 +49,22 @@ if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
     if (getenv('VERCEL') || getenv('SESSION_DRIVER') === 'database') {
         $dbSessionHandler = new class implements SessionHandlerInterface {
             public function open($path, $name): bool {
-                try {
-                    getDB()->exec("CREATE TABLE IF NOT EXISTS app_sessions (id VARCHAR(128) PRIMARY KEY, data MEDIUMBLOB NOT NULL, updated_at INT UNSIGNED NOT NULL) ENGINE=InnoDB");
-                    return true;
-                } catch (Exception $e) {
-                    return false;
-                }
+                return true;
             }
             public function close(): bool { return true; }
             public function read($id): string|false {
+                if (empty($_COOKIE[session_name()])) {
+                    return '';
+                }
                 try {
                     $row = dbQueryOne("SELECT data FROM app_sessions WHERE id = ?", [$id]);
                     return $row ? $row['data'] : '';
                 } catch (Exception $e) { return ''; }
             }
             public function write($id, $data): bool {
+                if ($data === '') {
+                    return true;
+                }
                 try {
                     dbExecute("INSERT INTO app_sessions (id, data, updated_at) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE data = VALUES(data), updated_at = VALUES(updated_at)", [$id, $data, time()]);
                     return true;

@@ -1,11 +1,19 @@
 {
   "version": 2,
+  "regions": ["sin1"],
   "functions": {
     "api/*.php": {
       "runtime": "vercel-php@0.7.3"
     }
   },
   "routes": [
+    {
+      "src": "/assets/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000, immutable"
+      },
+      "continue": true
+    },
     {
       "src": "/(.*)",
       "headers": {
