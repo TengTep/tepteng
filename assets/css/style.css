@@ -2636,6 +2636,59 @@ img {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
+@media (max-width: 991.98px) {
+  .purchase-action-group > a {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .product-3d-tab-btn {
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .purchase-action-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .purchase-action-group .btn-add-cart-3d,
+  .purchase-action-group .btn-call-order {
+    width: 100%;
+    justify-content: center;
+    padding: 13px 20px;
+  }
+  .product-3d-tabs-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    border-bottom: none;
+    margin-bottom: 1rem;
+  }
+  .product-3d-tab-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 0.8rem;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    background: #FFFFFF;
+    line-height: 1.3;
+  }
+  .product-3d-tab-btn.active {
+    border-color: var(--primary);
+    background: rgba(16, 185, 129, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+  }
+  .product-tab-card {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+}
+
 .spec-table-3d {
   width: 100%;
   border-collapse: separate;
