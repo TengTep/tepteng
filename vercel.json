@@ -1,12 +1,6 @@
 {
   "version": 2,
   "functions": {
-    "*.php": {
-      "runtime": "vercel-php@0.7.3"
-    },
-    "admin/*.php": {
-      "runtime": "vercel-php@0.7.3"
-    },
     "api/*.php": {
       "runtime": "vercel-php@0.7.3"
     }
@@ -14,9 +8,11 @@
   "rewrites": [
     { "source": "/(config|includes|database|lang)/(.*)", "destination": "/404" },
     { "source": "/(.*)\\.(sql|md|log|env|example)", "destination": "/404" },
-    { "source": "/admin", "destination": "/admin/index.php" },
-    { "source": "/admin/", "destination": "/admin/index.php" },
-    { "source": "/", "destination": "/index.php" }
+    { "source": "/", "destination": "/api/index.php?__route=index.php" },
+    { "source": "/admin", "destination": "/api/index.php?__route=admin/index.php" },
+    { "source": "/admin/", "destination": "/api/index.php?__route=admin/index.php" },
+    { "source": "/admin/([a-zA-Z0-9_-]+\\.php)", "destination": "/api/index.php?__route=admin/$1" },
+    { "source": "/([a-zA-Z0-9_-]+\\.php)", "destination": "/api/index.php?__route=$1" }
   ],
   "headers": [
     {
