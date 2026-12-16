@@ -54,7 +54,19 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- Page Header -->
-<section class="page-header" style="padding: 60px 0 30px;">
+<style>
+  .blog-post-header { padding: 95px 0 28px; }
+  .blog-cover-wrap { background: #0B1120; overflow: hidden; text-align: center; }
+  .blog-cover-img { width: 100%; height: auto; max-height: 460px; object-fit: contain; display: block; margin: 0 auto; }
+  .blog-article-body { padding: 2.5rem; }
+  .blog-article-title { font-size: 2.2rem; font-weight: 800; margin-bottom: 1.5rem; line-height: 1.35; letter-spacing: -0.02em; color: var(--text-dark); }
+  @media (max-width: 767.98px) {
+    .blog-post-header { padding: 88px 0 20px; }
+    .blog-article-body { padding: 1.25rem; }
+    .blog-article-title { font-size: 1.45rem; margin-bottom: 1rem; }
+  }
+</style>
+<section class="page-header blog-post-header">
   <div class="container">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb mb-2">
@@ -76,16 +88,16 @@ require_once __DIR__ . '/includes/header.php';
         <article class="fade-in" style="background:var(--bg-card);border-radius:var(--radius-lg);overflow:hidden;border:1px solid rgba(226, 232, 240, 0.9);box-shadow:0 12px 35px rgba(0,0,0,0.04);">
           <!-- Featured Image -->
           <?php if ($post['image'] && file_exists(UPLOADS_PATH . $post['image'])): ?>
-          <div style="height:380px;overflow:hidden;background:#0B1120;">
-            <img src="<?= UPLOADS_URL ?>/<?= e($post['image']) ?>" alt="<?= e($post['title']) ?>" style="width:100%;height:100%;object-fit:cover;">
+          <div class="blog-cover-wrap">
+            <img src="<?= UPLOADS_URL ?>/<?= e($post['image']) ?>" alt="<?= e($post['title']) ?>" class="blog-cover-img">
           </div>
           <?php else: ?>
-          <div style="height:250px;background:linear-gradient(135deg, #0F172A, #1E293B);display:flex;align-items:center;justify-content:center;">
+          <div style="height:220px;background:linear-gradient(135deg, #0F172A, #1E293B);display:flex;align-items:center;justify-content:center;">
             <i class="bi bi-journal-richtext text-emerald" style="font-size:4.5rem;opacity:0.4;"></i>
           </div>
           <?php endif; ?>
           
-          <div style="padding:2.5rem;">
+          <div class="blog-article-body">
             <!-- Meta & Tags -->
             <div class="d-flex align-items-center gap-3 mb-3 flex-wrap" style="font-size:0.85rem;color:#64748B;">
               <span class="d-inline-flex align-items-center gap-1"><i class="bi bi-calendar3 text-emerald"></i> <?= date('F d, Y', strtotime($post['published_at'] ?? $post['created_at'])) ?></span>
@@ -96,7 +108,7 @@ require_once __DIR__ . '/includes/header.php';
               <?php endif; ?>
             </div>
             
-            <h1 style="font-size:2.2rem;font-weight:800;margin-bottom:1.5rem;line-height:1.35;letter-spacing:-0.02em;color:var(--text-dark);">
+            <h1 class="blog-article-title">
               <?= e($post['title']) ?>
             </h1>
             
