@@ -99,6 +99,9 @@ try {
 $currentPage = 'shop';
 $pageTitle = $product['name'];
 $pageDescription = $product['short_description'] ?? truncate($product['description'] ?? '', 160);
+if (!empty($allPhotos)) {
+    $pageImage = SITE_URL . '/assets/uploads/' . $allPhotos[0];
+}
 
 require_once __DIR__ . '/includes/header.php';
 ?>

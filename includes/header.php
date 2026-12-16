@@ -12,6 +12,14 @@ $pageTitle = isset($pageTitle) ? $pageTitle . ' | ' . SITE_NAME : SITE_NAME . ' 
 $pageDescription = $pageDescription ?? 'TEPTENG IT Solutions — Your trusted partner for network installation, CCTV, PC repair, and networking equipment in Cambodia.';
 $pageKeywords = $pageKeywords ?? 'IT support, network installation, MikroTik, TP-Link, Ubiquiti, UniFi, CCTV, PC repair, Cambodia';
 $currentPage = $currentPage ?? '';
+$ogType = $ogType ?? 'website';
+$pageUrl = $pageUrl ?? ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? 'localhost') . ($_SERVER['REQUEST_URI'] ?? '/'));
+if (empty($pageImage)) {
+    $logoSetting = getSetting('site_logo', '');
+    $pageImage = ($logoSetting && file_exists(UPLOADS_PATH . $logoSetting))
+        ? SITE_URL . '/assets/uploads/' . $logoSetting
+        : SITE_URL . '/assets/images/favicon-180.png';
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?= htmlLang() ?>">
@@ -22,11 +30,17 @@ $currentPage = $currentPage ?? '';
   <meta name="keywords" content="<?= e($pageKeywords) ?>">
   <meta name="author" content="TEPTENG IT Solutions">
   
-  <!-- Open Graph -->
+  <!-- Open Graph & Social Share -->
   <meta property="og:title" content="<?= e($pageTitle) ?>">
   <meta property="og:description" content="<?= e($pageDescription) ?>">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="<?= e($ogType) ?>">
+  <meta property="og:url" content="<?= e($pageUrl) ?>">
+  <meta property="og:image" content="<?= e($pageImage) ?>">
   <meta property="og:site_name" content="<?= SITE_NAME ?>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= e($pageTitle) ?>">
+  <meta name="twitter:description" content="<?= e($pageDescription) ?>">
+  <meta name="twitter:image" content="<?= e($pageImage) ?>">
   
   <title><?= e($pageTitle) ?></title>
   

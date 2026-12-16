@@ -48,7 +48,14 @@ try {
 
 $currentPage = 'blog';
 $pageTitle = $post['title'];
-$pageDescription = $post['excerpt'] ?? truncate(strip_tags($post['content'] ?? ''), 160);
+$cleanContent = trim(strip_tags($post['content'] ?? ''));
+$pageDescription = (!empty($post['excerpt']) && strlen(trim($post['excerpt'])) > 30)
+    ? trim($post['excerpt'])
+    : truncate($cleanContent ?: ($post['excerpt'] ?? $post['title']), 160);
+$ogType = 'article';
+if (!empty($post['image']) && file_exists(UPLOADS_PATH . $post['image'])) {
+    $pageImage = SITE_URL . '/assets/uploads/' . $post['image'];
+}
 
 require_once __DIR__ . '/includes/header.php';
 ?>
